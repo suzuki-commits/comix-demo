@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSUBI GROWTH（ムスビグロース）| 生成AI活用支援で、中小企業の成長に伴走する</title>
+<meta name="description" content="MUSUBI GROWTH は、生成AI活用支援・AI営業支援・DX伴走支援で中小企業の「人材」「相談相手」「デジタル化」の課題を解決するコンセプトデザインデモLPです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-dark:#0b1120;
+  --bg-dark2:#111a2e;
+  --surface:#ffffff;
+  --surface-alt:#f7f4ee;
+  --text-dark:#1a1f2c;
+  --text-light:#f8fafc;
+  --text-muted:#8792a8;
+  --text-muted-light:#c3cad9;
+  --accent:#ff7a45;
+  --accent-2:#ffb020;
+  --cta:#ff3d57;
+  --cta-hover:#e42c45;
+  --success:#22c55e;
+  --border:#e7e2d6;
+  --radius:16px;
+  --font-head:'Outfit',sans-serif;
+  --font-body:'Noto Sans JP',sans-serif;
+  --container:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--text-dark);
+  background:var(--surface);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:900;line-height:1.3;}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px;}
+.section{padding:96px 0;position:relative;}
+.section-dark{background:var(--bg-dark);color:var(--text-light);}
+.section-alt{background:var(--surface-alt);}
+.eyebrow{
+  display:inline-block;font-family:var(--font-head);font-weight:800;font-size:13px;
+  letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:16px;
+}
+.section-title{font-size:clamp(28px,4vw,42px);margin-bottom:20px;}
+.section-lead{font-size:17px;color:var(--text-muted);max-width:640px;margin-bottom:56px;}
+.section-dark .section-lead{color:var(--text-muted-light);}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-head);font-weight:800;font-size:16px;
+  padding:18px 36px;border-radius:999px;border:none;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--cta);color:#fff;box-shadow:0 12px 28px rgba(255,61,87,.35);}
+.btn-primary:hover{transform:translateY(-2px);background:var(--cta-hover);box-shadow:0 16px 34px rgba(255,61,87,.45);}
+.btn-ghost{background:transparent;color:var(--text-light);border:1.5px solid rgba(255,255,255,.4);}
+.btn-ghost:hover{transform:translateY(-2px);border-color:#fff;background:rgba(255,255,255,.08);}
+.btn-outline-dark{background:transparent;color:var(--text-dark);border:1.5px solid var(--border);}
+.btn-outline-dark:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent);}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;} .d2{transition-delay:.2s;} .d3{transition-delay:.3s;} .d4{transition-delay:.4s;}
+
+/* ===== disclaimer band ===== */
+.demo-disclaimer{
+  background:#1a1f2c;color:#ffe9d6;font-size:13px;text-align:center;
+  padding:9px 16px;position:sticky;top:0;z-index:200;line-height:1.6;
+}
+.demo-disclaimer strong{color:var(--accent-2);margin-right:6px;}
+
+/* ===== header ===== */
+.header{
+  position:sticky;top:33px;z-index:150;background:rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+}
+.header .container{display:flex;align-items:center;justify-content:space-between;height:76px;}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:900;font-size:20px;letter-spacing:.02em;}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));position:relative;flex:none;}
+.logo-mark::after{content:"";position:absolute;inset:9px;border-radius:5px;background:var(--bg-dark);}
+.nav{display:flex;align-items:center;gap:32px;}
+.nav a{font-size:14px;font-weight:500;color:var(--text-dark);}
+.nav a:hover{color:var(--accent);}
+.header-cta{display:flex;gap:12px;}
+.header-cta .btn{padding:12px 24px;font-size:14px;}
+.header-cta .btn-outline-dark{border-color:var(--border);}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+.nav-toggle span{width:24px;height:2px;background:var(--text-dark);display:block;}
+
+/* ===== hero ===== */
+.hero{
+  position:relative;padding:88px 0 64px;overflow:hidden;
+  background:radial-gradient(circle at 18% 20%,#182238 0%,var(--bg-dark) 55%),var(--bg-dark);
+  color:var(--text-light);
+}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 22s ease-in-out infinite;}
+.hero-orb.o1{width:420px;height:420px;background:radial-gradient(circle,var(--accent),transparent 70%);top:-140px;right:-100px;}
+.hero-orb.o2{width:320px;height:320px;background:radial-gradient(circle,var(--accent-2),transparent 70%);bottom:-120px;left:-80px;animation-delay:-9s;}
+@keyframes float{0%,100%{transform:translate(0,0);}50%{transform:translate(-24px,26px);}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:2;}
+.hero-copy h1{font-size:clamp(34px,4.6vw,54px);margin-bottom:22px;opacity:0;animation:fadeUp .9s ease forwards;animation-delay:.2s;}
+.hero-copy h1 span{color:var(--accent-2);}
+.hero-copy p.lead{font-size:17px;color:var(--text-muted-light);max-width:520px;margin-bottom:34px;opacity:0;animation:fadeUp .9s ease forwards;animation-delay:.45s;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease forwards;animation-delay:.65s;margin-bottom:44px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease forwards;animation-delay:.85s;}
+.hero-stat-main{
+  background:linear-gradient(135deg,rgba(255,122,69,.16),rgba(255,176,32,.08));
+  border:1px solid rgba(255,176,32,.35);border-radius:var(--radius);
+  padding:22px 28px;min-width:220px;
+}
+.hero-stat-main .num{font-family:var(--font-head);font-weight:900;font-size:44px;color:var(--accent-2);line-height:1;}
+.hero-stat-main .num sup{font-size:20px;}
+.hero-stat-main .label{font-size:13px;color:var(--text-muted-light);margin-top:6px;}
+.hero-stat-main .src{font-size:11px;color:#6b7690;margin-top:8px;}
+.hero-substats{display:flex;flex-direction:column;gap:14px;justify-content:center;}
+.hero-substats .sub{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--text-muted-light);}
+.hero-substats .sub .num{font-family:var(--font-head);font-weight:800;font-size:22px;color:var(--text-light);}
+
+.hero-visual{position:relative;aspect-ratio:1/1;max-width:440px;justify-self:end;}
+.hero-visual svg{width:100%;height:100%;}
+
+/* ===== badge bar ===== */
+.badges{background:var(--surface-alt);padding:36px 0;border-bottom:1px solid var(--border);}
+.badges .container{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;}
+.badge-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-muted);font-weight:500;}
+.badge-icon{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex:none;}
+.badge-icon svg{width:18px;height:18px;stroke:var(--accent);}
+
+/* ===== problem ===== */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.problem-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:36px 30px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.problem-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(20,20,30,.08);border-color:var(--accent);}
+.problem-mark{width:52px;height:52px;border-radius:14px;background:#fff1e9;color:var(--cta);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:24px;margin-bottom:20px;}
+.problem-card h3{font-size:19px;margin-bottom:12px;}
+.problem-card p{font-size:14.5px;color:var(--text-muted);}
+
+/* ===== results (dark) ===== */
+.results{background:var(--bg-dark2);color:var(--text-light);}
+.results-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:64px;}
+.stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:28px 22px;text-align:center;}
+.stat-card .num{font-family:var(--font-head);font-weight:900;font-size:38px;color:var(--accent-2);}
+.stat-card .unit{font-size:18px;margin-left:2px;}
+.stat-card .label{font-size:13px;color:var(--text-muted-light);margin-top:8px;}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.case-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:28px;}
+.case-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-2);background:rgba(255,176,32,.12);padding:4px 12px;border-radius:999px;margin-bottom:16px;}
+.case-card h4{font-size:17px;margin-bottom:10px;}
+.case-card p{font-size:13.5px;color:var(--text-muted-light);}
+.case-result{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.14);font-family:var(--font-head);font-weight:800;color:var(--success);font-size:15px;}
+
+/* ===== plans ===== */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;}
+.plan-card{
+  border:1px solid var(--border);border-radius:20px;padding:36px 30px;background:#fff;
+  display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease;
+}
+.plan-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(20,20,30,.1);}
+.plan-card.featured{border-color:var(--accent);background:linear-gradient(180deg,#fff8f3,#fff);position:relative;}
+.plan-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--cta);color:#fff;font-size:12px;font-weight:800;padding:6px 18px;border-radius:999px;font-family:var(--font-head);}
+.plan-name{font-family:var(--font-head);font-weight:800;font-size:15px;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+.plan-price{font-family:var(--font-head);font-weight:900;font-size:34px;margin-bottom:4px;}
+.plan-price span{font-size:15px;font-weight:500;color:var(--text-muted);}
+.plan-note{font-size:12px;color:var(--text-muted);margin-bottom:26px;}
+.plan-feats{list-style:none;margin-bottom:30px;flex:1;}
+.plan-feats li{display:flex;gap:10px;font-size:14px;color:var(--text-dark);padding:9px 0;border-top:1px solid var(--border);}
+.plan-feats li:first-child{border-top:none;}
+.plan-feats li::before{content:"✓";color:var(--success);font-weight:900;flex:none;}
+.plan-card .btn{width:100%;}
+
+/* ===== academy (dark) ===== */
+.academy{background:var(--bg-dark);color:var(--text-light);}
+.academy-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.academy-pillars{display:flex;flex-direction:column;gap:18px;}
+.pillar{display:flex;gap:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px 22px;}
+.pillar-num{font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--accent);flex:none;width:36px;}
+.pillar h4{font-size:16px;margin-bottom:6px;}
+.pillar p{font-size:13.5px;color:var(--text-muted-light);}
+.academy-visual{position:relative;}
+.academy-visual svg{width:100%;height:auto;}
+
+/* ===== process ===== */
+.process-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+.process-track::before{
+  content:"";position:absolute;top:34px;left:10%;right:10%;height:2px;
+  background:repeating-linear-gradient(90deg,var(--border) 0 10px,transparent 10px 18px);
+  z-index:0;
+}
+.process-step{position:relative;z-index:1;text-align:center;}
+.process-circle{
+  width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--accent);
+}
+.process-step h4{font-size:15px;margin-bottom:8px;}
+.process-step p{font-size:12.5px;color:var(--text-muted);}
+
+/* ===== FAQ ===== */
+.faq-list{max-width:760px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:22px 4px;font-family:var(--font-body);font-size:16px;font-weight:700;color:var(--text-dark);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.faq-q .icon{font-family:var(--font-head);font-size:20px;color:var(--accent);transition:transform .3s ease;flex:none;}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a p{padding:0 4px 22px;font-size:14.5px;color:var(--text-muted);}
+
+/* ===== final CTA ===== */
+.final-cta{
+  background:linear-gradient(120deg,var(--bg-dark) 0%,#241407 100%);
+  color:var(--text-light);text-align:center;position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(255,122,69,.25),transparent 60%);
+}
+.final-cta .container{position:relative;z-index:1;}
+.final-cta h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px;}
+.final-cta p{color:var(--text-muted-light);margin-bottom:36px;font-size:16px;}
+.final-cta .btn-primary{padding:22px 52px;font-size:18px;}
+.assurance-row{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:36px;}
+.assurance-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted-light);}
+.assurance-item .dot{width:6px;height:6px;border-radius:50%;background:var(--success);}
+
+/* ===== footer ===== */
+.site-footer{background:#0d1424;color:var(--text-muted-light);padding:64px 0 0;font-size:13.5px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);}
+.footer-brand .logo{color:#fff;margin-bottom:14px;}
+.footer-brand p{max-width:280px;color:#6b7690;}
+.footer-col h5{font-family:var(--font-head);font-size:13px;color:#fff;letter-spacing:.06em;margin-bottom:16px;text-transform:uppercase;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col a{color:#8a92a8;}
+.footer-col a:hover{color:var(--accent-2);}
+.footer-disclaimer{
+  max-width:var(--container);margin:0 auto;padding:28px 24px;color:#6b7690;font-size:12px;line-height:1.9;
+}
+.footer-disclaimer strong{color:var(--accent-2);display:block;margin-bottom:6px;font-size:12.5px;}
+.footer-bottom{padding:20px 24px;text-align:center;color:#565f77;font-size:12px;border-top:1px solid rgba(255,255,255,.06);}
+
+/* ===== sticky bottom CTA (mobile) ===== */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:180;background:#fff;border-top:1px solid var(--border);padding:12px 16px;box-shadow:0 -8px 24px rgba(0,0,0,.08);}
+.sticky-cta .btn{width:100%;}
+
+/* ===== responsive ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{justify-self:center;max-width:320px;margin-top:12px;}
+  .problem-grid,.results-stats,.case-grid,.plans-grid{grid-template-columns:repeat(2,1fr);}
+  .academy-grid{grid-template-columns:1fr;}
+  .academy-visual{order:-1;max-width:320px;margin:0 auto;}
+  .process-track{grid-template-columns:repeat(5,1fr);}
+  .process-track::before{display:none;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .section{padding:64px 0;}
+  .nav,.header-cta{display:none;}
+  .nav-toggle{display:flex;}
+  .problem-grid,.results-stats,.case-grid,.plans-grid,.process-track{grid-template-columns:1fr;}
+  .hero-stats{flex-direction:column;}
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .sticky-cta{display:block;}
+  body{padding-bottom:74px;}
+  .demo-disclaimer{font-size:11.5px;}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-disclaimer">
+  <strong>CONCEPT DESIGN DEMO</strong>これはCVR最適化LPデザインのコンセプトデモです。架空ブランド「MUSUBI GROWTH」を用いた実装サンプルであり、実在の企業・サービスとは関係ありません。
+</div>
+
+<header class="header">
+  <div class="container">
+    <div class="logo"><span class="logo-mark"></span>MUSUBI GROWTH</div>
+    <nav class="nav">
+      <a href="#problem">課題</a>
+      <a href="#results">実績</a>
+      <a href="#plans">料金</a>
+      <a href="#academy">研修プログラム</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <div class="header-cta">
+      <a href="#contact" class="btn btn-outline-dark">資料をダウンロード</a>
+      <a href="#contact" class="btn btn-primary">無料相談を予約</a>
+    </div>
+    <button class="nav-toggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="hero">
+    <div class="hero-orb o1"></div>
+    <div class="hero-orb o2"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>ご縁を、<span>成長のエンジン</span>に変える。</h1>
+        <p class="lead">MUSUBI GROWTH は、生成AI活用支援・AI営業支援・DX伴走支援を通じて、中小企業が抱える「人材確保と育成」「経営の相談相手不足」「デジタル化への対応」という3つの課題を一括で解決する成長パートナーです。</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">無料相談を予約する</a>
+          <a href="#contact" class="btn btn-ghost">資料をダウンロード</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-main">
+            <div class="num" data-count="130" data-suffix="%">0<span>%</span></div>
+            <div class="label">平均CVR改善率（伴走支援導入後）</div>
+            <div class="src">※ デモ用の想定値です。デザインコンセプトの例示であり実測データではありません。</div>
+          </div>
+          <div class="hero-substats">
+            <div class="sub"><span class="num" data-count="1700" data-suffix="+">0</span><span>支援実績企業数</span></div>
+            <div class="sub"><span class="num" data-count="98" data-suffix="%">0</span><span>支援継続率</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 400 400" fill="none">
+          <defs>
+            <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff7a45"/>
+              <stop offset="100%" stop-color="#ff7a45" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffb020"/>
+              <stop offset="100%" stop-color="#ff3d57"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="170" fill="url(#g1)" opacity="0.35"/>
+          <circle cx="200" cy="200" r="120" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="80" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+          <g stroke="url(#g2)" stroke-width="2" stroke-linecap="round" opacity="0.9">
+            <line x1="200" y1="200" x2="90" y2="120"/>
+            <line x1="200" y1="200" x2="320" y2="100"/>
+            <line x1="200" y1="200" x2="330" y2="260"/>
+            <line x1="200" y1="200" x2="80" y2="290"/>
+            <line x1="200" y1="200" x2="200" y2="60"/>
+          </g>
+          <circle cx="200" cy="200" r="26" fill="url(#g2)"/>
+          <circle cx="90" cy="120" r="10" fill="#ffb020"/>
+          <circle cx="320" cy="100" r="8" fill="#ff7a45"/>
+          <circle cx="330" cy="260" r="9" fill="#ff3d57"/>
+          <circle cx="80" cy="290" r="7" fill="#ffb020"/>
+          <circle cx="200" cy="60" r="8" fill="#ff7a45"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="badges" id="badges">
+    <div class="container">
+      <div class="badge-item"><span class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></span>生成AI活用普及協会 認定パートナー（デモ表記）</div>
+      <div class="badge-item"><span class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12l6 6L21 6"/></svg></span>支援実績1,700社以上</div>
+      <div class="badge-item"><span class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span>導入後の支援継続率98%</div>
+      <div class="badge-item"><span class="badge-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h9l5 5v11a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg></span>ビジネスメディア掲載実績（デモ表記）</div>
+    </div>
+  </section>
+
+  <section class="section" id="problem">
+    <div class="container">
+      <span class="eyebrow reveal">Problem</span>
+      <h2 class="section-title reveal">こんな課題、抱えていませんか？</h2>
+      <p class="section-lead reveal">多くの中小企業経営者が口を揃える3つの壁。MUSUBI GROWTH はこの3つに正面から向き合います。</p>
+      <div class="problem-grid">
+        <div class="problem-card reveal d1">
+          <div class="problem-mark">01</div>
+          <h3>人材の確保と育成が進まない</h3>
+          <p>採用してもすぐに辞めてしまう、育成する余力がない。デジタル人材の内製化が思うように進まない。</p>
+        </div>
+        <div class="problem-card reveal d2">
+          <div class="problem-mark">02</div>
+          <h3>経営の相談相手がいない</h3>
+          <p>AI活用やDX推進の意思決定を、社内で誰にも相談できず孤独に判断している経営者が多い。</p>
+        </div>
+        <div class="problem-card reveal d3">
+          <div class="problem-mark">03</div>
+          <h3>デジタル化への対応が後回しに</h3>
+          <p>重要性は理解していても、日々の業務に追われて生成AI・DXへの一歩を踏み出せていない。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section results" id="results">
+    <div class="container">
+      <span class="eyebrow reveal">Results</span>
+      <h2 class="section-title reveal">伴走支援がもたらす、成果の実感。</h2>
+      <p class="section-lead reveal">数値と現場の声、両方でMUSUBI GROWTHの伴走支援の効果を裏付けます。</p>
+      <div class="results-stats">
+        <div class="stat-card reveal d1"><div class="num"><span data-count="1700" data-suffix="+">0</span></div><div class="label">支援実績企業数</div></div>
+        <div class="stat-card reveal d2"><div class="num"><span data-count="130" data-suffix="%">0</span><span class="unit">%</span></div><div class="label">平均CVR改善率</div></div>
+        <div class="stat-card reveal d3"><div class="num"><span data-count="98" data-suffix="%">0</span><span class="unit">%</span></div><div class="label">人材育成 成功率</div></div>
+        <div class="stat-card reveal d4"><div class="num"><span data-count="100" data-suffix="%">0</span><span class="unit">%</span></div><div class="label">専門人材アサイン成功率</div></div>
+      </div>
+      <div class="case-grid">
+        <div class="case-card reveal d1">
+          <span class="case-tag">製造業 A社</span>
+          <h4>属人化していた営業ノウハウをAIに集約</h4>
+          <p>ベテラン営業の勘と経験をAIアドバイザーに落とし込み、若手でも一定水準の提案ができる体制を構築。</p>
+          <div class="case-result">商談化率 +42%（デモ想定値）</div>
+        </div>
+        <div class="case-card reveal d2">
+          <span class="case-tag">卸売業 B社</span>
+          <h4>3ヶ月の伴走研修でAI活用を内製化</h4>
+          <p>生成AI研修パックを通じて、外部委託していた資料作成・データ整理業務を社内で完結できる体制へ移行。</p>
+          <div class="case-result">月間工数 -60時間（デモ想定値）</div>
+        </div>
+        <div class="case-card reveal d3">
+          <span class="case-tag">IT企業 C社</span>
+          <h4>専門人材アサインで開発体制を強化</h4>
+          <p>プロジェクトに応じたスペシャリストの選定から稼働までを伴走支援し、開発リードタイムを短縮。</p>
+          <div class="case-result">リードタイム -35%（デモ想定値）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plans">
+    <div class="container">
+      <span class="eyebrow reveal">Plans</span>
+      <h2 class="section-title reveal">課題のフェーズに合わせた3プラン</h2>
+      <p class="section-lead reveal">スモールスタートから本格伴走まで。事業の成長段階に合わせて選べます。</p>
+      <div class="plans-grid">
+        <div class="plan-card reveal d1">
+          <div class="plan-name">Light</div>
+          <div class="plan-price">月額1万円<span>〜（税別）</span></div>
+          <div class="plan-note">AI営業アドバイザーへLINEで気軽に相談</div>
+          <ul class="plan-feats">
+            <li>AI営業アドバイザー 24時間相談</li>
+            <li>商談準備・提案ノウハウの提供</li>
+            <li>月次の活用状況レポート</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline-dark">このプランで相談する</a>
+        </div>
+        <div class="plan-card featured reveal d2">
+          <div class="plan-badge">人気No.1</div>
+          <div class="plan-name">Standard</div>
+          <div class="plan-price">【要差し替え】<span>／月（税別）</span></div>
+          <div class="plan-note">生成AI研修パック＋プロ講師の伴走支援</div>
+          <ul class="plan-feats">
+            <li>生成AI活用研修（プロ講師伴走）</li>
+            <li>月1回の経営相談セッション</li>
+            <li>社内AI活用マニュアル整備支援</li>
+            <li>導入後3ヶ月の定着フォロー</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">このプランで相談する</a>
+        </div>
+        <div class="plan-card reveal d3">
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">要問い合わせ</div>
+          <div class="plan-note">専門人材アサイン＋フルオーダーメイド伴走</div>
+          <ul class="plan-feats">
+            <li>専属スペシャリストのアサイン</li>
+            <li>DX組織構築の設計・実行支援</li>
+            <li>経営層向け月次レビュー</li>
+            <li>専任担当による優先サポート</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline-dark">このプランで相談する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section academy" id="academy">
+    <div class="container academy-grid">
+      <div>
+        <span class="eyebrow reveal">AI Enablement Program</span>
+        <h2 class="section-title reveal">3つの課題を、ひとつのプログラムで。</h2>
+        <p class="section-lead reveal" style="margin-bottom:34px;">生成AI活用支援プログラムは、中小企業が直面する「人材」「相談相手」「デジタル化」の課題を、伴走型で一括解決します。</p>
+        <div class="academy-pillars">
+          <div class="pillar reveal d1">
+            <div class="pillar-num">01</div>
+            <div><h4>人材確保と育成</h4><p>生成AI研修で若手・中堅社員のスキルを底上げし、内製化を後押しします。</p></div>
+          </div>
+          <div class="pillar reveal d2">
+            <div class="pillar-num">02</div>
+            <div><h4>経営相談相手の不在</h4><p>プロ講師・専門アドバイザーが定例で伴走し、意思決定の壁打ち相手になります。</p></div>
+          </div>
+          <div class="pillar reveal d3">
+            <div class="pillar-num">03</div>
+            <div><h4>デジタル化への対応</h4><p>現場業務に即したAI活用手順を設計し、小さく始めて着実に定着させます。</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="academy-visual reveal">
+        <svg viewBox="0 0 320 320" fill="none">
+          <circle cx="160" cy="160" r="150" fill="none" stroke="rgba(255,122,69,.25)" stroke-width="1"/>
+          <circle cx="160" cy="160" r="110" fill="none" stroke="rgba(255,176,32,.22)" stroke-width="1"/>
+          <path d="M160 40 A120 120 0 0 1 264 220" stroke="#ff7a45" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M264 220 A120 120 0 0 1 60 220" stroke="#ffb020" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M60 220 A120 120 0 0 1 160 40" stroke="#ff3d57" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="40" r="9" fill="#ff7a45"/>
+          <circle cx="264" cy="220" r="9" fill="#ffb020"/>
+          <circle cx="60" cy="220" r="9" fill="#ff3d57"/>
+          <circle cx="160" cy="160" r="34" fill="#161f36" stroke="rgba(255,255,255,.2)"/>
+          <text x="160" y="166" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="15" fill="#f8fafc">AI</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="process">
+    <div class="container">
+      <span class="eyebrow reveal">Process</span>
+      <h2 class="section-title reveal">ご相談から伴走スタートまで</h2>
+      <p class="section-lead reveal">最短2週間で伴走支援をスタートできます。</p>
+      <div class="process-track">
+        <div class="process-step reveal d1"><div class="process-circle">01</div><h4>無料相談</h4><p>現状の課題感をヒアリング</p></div>
+        <div class="process-step reveal d2"><div class="process-circle">02</div><h4>現状診断</h4><p>業務・組織・AI活用度を診断</p></div>
+        <div class="process-step reveal d3"><div class="process-circle">03</div><h4>プラン設計</h4><p>最適なプランをご提案</p></div>
+        <div class="process-step reveal d4"><div class="process-circle">04</div><h4>伴走スタート</h4><p>研修・支援を順次実行</p></div>
+        <div class="process-step reveal d4"><div class="process-circle">05</div><h4>定例レビュー</h4><p>月次で成果を確認・改善</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <span class="eyebrow reveal">FAQ</span>
+      <h2 class="section-title reveal">よくあるご質問</h2>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q">どんな規模の企業でも利用できますか？<span class="icon">＋</span></button>
+          <div class="faq-a"><p>従業員数10名程度の企業様から実績があります（デモ想定）。業種・規模を問わずご相談いただけます。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">導入までどれくらいの期間がかかりますか？<span class="icon">＋</span></button>
+          <div class="faq-a"><p>無料相談から最短2週間で伴走支援を開始できます（デモ想定）。詳細は現状診断の結果によって前後します。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">効果が出るまでどのくらいですか？<span class="icon">＋</span></button>
+          <div class="faq-a"><p>プランや課題の内容によりますが、3ヶ月程度で活用の手応えを実感いただくケースが多いです（デモ想定）。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">専門知識がなくても大丈夫ですか？<span class="icon">＋</span></button>
+          <div class="faq-a"><p>問題ありません。プロ講師が業務内容に合わせて基礎から伴走しますので、ITやAIの専門知識は不要です。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">途中でプラン変更や解約はできますか？<span class="icon">＋</span></button>
+          <div class="faq-a"><p>【要差し替え】契約期間・解約条件は正式版で確定情報をご案内します。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">サポート体制について教えてください<span class="icon">＋</span></button>
+          <div class="faq-a"><p>専任担当者が窓口となり、AIアドバイザー相談・月次レビューまで一気通貫でサポートします（デモ想定）。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final-cta" id="cta">
+    <div class="container">
+      <span class="eyebrow reveal">Get Started</span>
+      <h2 class="reveal">まずは無料相談から、始めませんか？</h2>
+      <p class="reveal">現状の課題をヒアリングし、最適な進め方をご提案します。所要時間は約30分です。</p>
+      <a href="#contact" id="contact" class="btn btn-primary reveal">無料相談を予約する</a>
+      <div class="assurance-row reveal">
+        <div class="assurance-item"><span class="dot"></span>初回相談は無料（デモ想定）</div>
+        <div class="assurance-item"><span class="dot"></span>しつこい営業なし（デモ想定）</div>
+        <div class="assurance-item"><span class="dot"></span>オンライン対応可（デモ想定）</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-mark"></span>MUSUBI GROWTH</div>
+        <p>生成AI活用支援・AI営業支援・DX伴走支援で、中小企業の成長に伴走するコンセプトデザインデモです。</p>
+      </div>
+      <div class="footer-col">
+        <h5>Service</h5>
+        <ul>
+          <li><a href="#academy">生成AI活用研修</a></li>
+          <li><a href="#plans">AI営業アドバイザー</a></li>
+          <li><a href="#plans">専門人材アサイン</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">企業理念</a></li>
+          <li><a href="#">会社概要</a></li>
+          <li><a href="#">プレスリリース</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#contact">無料相談を予約する</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">東京都港区（デモ表記）</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-disclaimer">
+    <strong>CONCEPT DESIGN DEMO — DISCLAIMER</strong>
+    本サイトはデザインデモです。本ページは、CVR最適化を目的としたLPデザインのコンセプトデモです。「MUSUBI GROWTH」は架空のブランドであり、実在の企業・実在のサービス・実在の人物とは一切関係ありません。掲載されている実績数値・事例・料金・条件はデザイン検証のための想定値であり、実際の成果や条件を保証するものではありません。
+  </div>
+  <div class="footer-bottom">Copyright MUSUBI GROWTH (Concept Demo). All Rights Reserved.</div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="#contact" class="btn btn-primary">無料相談を予約する</a>
+</div>
+
+<script>
+(function(){
+  // Intersection Observer reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  // count up
+  function easeOutQuart(t){ return 1 - Math.pow(1-t, 4); }
+  function runCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var duration = 2000;
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts-start)/duration, 1);
+      var eased = easeOutQuart(progress);
+      var current = target * eased;
+      var display = (target % 1 === 0) ? Math.floor(current) : current.toFixed(1);
+      el.textContent = display + suffix;
+      if(progress < 1){ requestAnimationFrame(step); }
+      else { el.textContent = target + suffix; }
+    }
+    requestAnimationFrame(step);
+  }
+  var countEls = document.querySelectorAll('[data-count]');
+  var countIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        runCount(entry.target);
+        countIo.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.4});
+  countEls.forEach(function(el){ countIo.observe(el); });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(openItem){
+        if(openItem !== item){
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-a').style.maxHeight = null;
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        a.style.maxHeight = null;
+      } else {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // mobile nav toggle (drawer simple show/hide of nav links)
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.nav');
+  if(toggle){
+    toggle.addEventListener('click', function(){
+      if(nav.style.display === 'flex'){
+        nav.style.display = 'none';
+      } else {
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.position = 'absolute';
+        nav.style.top = '76px';
+        nav.style.left = '0';
+        nav.style.right = '0';
+        nav.style.background = '#fff';
+        nav.style.padding = '20px 24px';
+        nav.style.borderBottom = '1px solid #e7e2d6';
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
